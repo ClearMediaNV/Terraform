@@ -66,6 +66,13 @@ resource "vcd_vapp_vm" "vm1" {
     adapter_type = "VMXNET3"
     is_primary = true
     }
+  customization {
+    enabled = true
+	change_sid = true
+	allow_local_admin_password = true
+	auto_generate_password = false
+	admin_password = local.vm_admin_password
+    }
   }
 
 resource "vcd_vapp_vm" "vm2" {
@@ -96,6 +103,10 @@ resource "vcd_vapp_vm" "vm2" {
     }
   customization {
     enabled = true
+	change_sid = true
+	allow_local_admin_password = true
+	auto_generate_password = false
+	admin_password = local.vm_admin_password
     initscript = <<-EOF
       (
       ECHO RESCAN
