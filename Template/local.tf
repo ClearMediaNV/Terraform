@@ -7,6 +7,7 @@ locals {
 	vdc_network_name = "orgnet-Direct-OrgName"
 	vapp_name = "vApp-Demo"
 	vapp_network_name = "vAppNet-Demo"
+	vm_admin_password = "UserPassword"
 	vm1_name = "DC"
 	vm2_name = "RDS"
 	vm3_name = "FireboxV"
