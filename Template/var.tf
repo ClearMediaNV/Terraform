@@ -28,6 +28,11 @@ variable "vapp_network_name" {
 	type = string
 	default = "vAppNet-Demo"
 	}
+variable "vm_admin_password" {
+	type = string
+	default = "UserPassword"
+	sensitive = true
+	}
 variable "vm1_name" {
 	type = string
 	default = "DC"
