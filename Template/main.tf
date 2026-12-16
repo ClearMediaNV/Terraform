@@ -72,6 +72,7 @@ resource "vcd_vapp_vm" "vm1" {
 	allow_local_admin_password = true
 	auto_generate_password = false
 	admin_password = local.vm_admin_password
+	must_change_password_on_first_login = false
     }
   }
 
@@ -107,6 +108,7 @@ resource "vcd_vapp_vm" "vm2" {
 	allow_local_admin_password = true
 	auto_generate_password = false
 	admin_password = local.vm_admin_password
+	must_change_password_on_first_login = false
     initscript = <<-EOF
       (
       ECHO RESCAN
