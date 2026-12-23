@@ -33,8 +33,8 @@ resource "vcd_vapp_network" "vapp_network" {
   name  = local.vapp_network_name
   gateway = "192.168.13.1"
   netmask = "255.255.255.0"
-  dns1 = "1.1.1.1"
-  dns2 = "1.0.0.1"
+  dns1 = "195.238.2.21"
+  dns2 = "195.238.2.22"
   static_ip_pool {
     start_address = "192.168.13.100"
     end_address = "192.168.13.199"
@@ -66,6 +66,14 @@ resource "vcd_vapp_vm" "vm1" {
     adapter_type = "VMXNET3"
     is_primary = true
     }
+  customization {
+    enabled = true
+	change_sid = true
+	allow_local_admin_password = true
+	auto_generate_password = false
+	admin_password = local.vm_admin_password
+	must_change_password_on_first_login = false
+    }
   }
 
 resource "vcd_vapp_vm" "vm2" {
@@ -96,6 +104,11 @@ resource "vcd_vapp_vm" "vm2" {
     }
   customization {
     enabled = true
+	change_sid = true
+	allow_local_admin_password = true
+	auto_generate_password = false
+	admin_password = local.vm_admin_password
+	must_change_password_on_first_login = false
     initscript = <<-EOF
       (
       ECHO RESCAN
